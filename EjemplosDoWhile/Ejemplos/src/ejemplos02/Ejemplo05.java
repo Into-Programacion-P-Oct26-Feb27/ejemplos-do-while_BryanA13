@@ -5,8 +5,15 @@
 
  Agregar los cambios necesarios para que tanto número y potencia 
  sean ingresados por teclado por el usuario.
+
+La potencia ingresada siempre debe ser menor al numero; caso contrario, numero
+vale 4 y potencia vale 3.
  */
 package ejemplos02;
+
+import java.util.Locale;
+import java.util.Scanner;
+
 /**
  *
  * @author reroes
@@ -14,23 +21,34 @@ package ejemplos02;
 public class Ejemplo05 {
 
     public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        entrada.useLocale(Locale.US);
         // 2. numero, i[0, n]
         int numero;
         // 3. potencia, i[0, n]
         int potencia;
         // 6. resultado, i[0, n]
         int resultado;
-        // numero <-- 4
-        numero = 4;
-        // 8. potencia <-- 3
-        potencia = 3;
         // 9. resultado <-- 1
         resultado = 1;
 
         int contador = 1;
 
+        System.out.println("Ingrese un numero");
+        numero = entrada.nextInt();
+
+        System.out.println("Ingrese una potencia");
+        potencia = entrada.nextInt();
+
         do {
-            resultado = resultado * numero;
+            if (numero > potencia) {
+                resultado = resultado * numero;
+
+            } else {
+                numero = 4;
+                potencia = 3;
+                resultado = resultado * numero;
+            }
             contador = contador + 1;
         } while (contador <= potencia);
 
