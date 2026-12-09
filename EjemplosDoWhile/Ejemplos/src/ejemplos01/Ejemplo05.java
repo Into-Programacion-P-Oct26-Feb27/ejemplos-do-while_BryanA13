@@ -33,3 +33,8 @@ public class Ejemplo05 {
         System.out.printf("%d\n", resultado);
     }
 }
+/*
+Lo que hace este algoritmo es elevar al cubo el 4 a traves de un cliclo while 
+multiplica el numero en un acumulador hasta que la condicion se haga falsa, 
+imprimiendo en pantalla el resultado.
+*/
